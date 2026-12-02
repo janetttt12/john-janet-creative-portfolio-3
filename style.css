@@ -128,3 +128,25 @@
 @media(max-width:900px){.hero:before{background-position:54% center}.hero-scene{width:clamp(145px,29vw,220px);max-width:220px}}
 @media(max-width:600px){.hero:before{background-position:58% center}.hero:after{background:rgba(9,5,14,.30)}.hero-scene{width:clamp(105px,31vw,145px);max-width:145px}.marquee{padding:19px 0!important}.marquee-track{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){.hero-scene{animation:none!important;opacity:.22}}
+
+
+/* FINAL HERO COMPOSITION: one full-bleed service image at a time behind the copy and portrait */
+.hero{position:relative;isolation:isolate;overflow:hidden;}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,4,13,.78) 0%,rgba(8,4,13,.60) 48%,rgba(8,4,13,.62) 100%),linear-gradient(0deg,rgba(8,4,13,.48),rgba(8,4,13,.30));}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,transparent 10%,rgba(8,4,13,.32) 100%);}
+.hero-orbit-scenes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.hero-scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;overflow:hidden;opacity:0;filter:none!important;animation:fullHeroScene 24s linear infinite;}
+.hero-scene img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(.68) saturate(.92) contrast(1.04);}
+.hero-scene-1{animation-delay:0s}.hero-scene-2{animation-delay:4s}.hero-scene-3{animation-delay:8s}.hero-scene-4{animation-delay:12s}.hero-scene-5{animation-delay:16s}.hero-scene-6{animation-delay:20s}
+@keyframes fullHeroScene{0%,2%{opacity:0;transform:scale(1.02)}5%,15%{opacity:1;transform:scale(1.06)}18%,100%{opacity:0;transform:scale(1.09)}}
+.hero-copy,.hero-visual,.hero .scroll-cue{position:relative;z-index:2;}
+.hero-visual:before{display:none!important;}
+/* Restore the ticker to a restrained dark purple; keep the image showcase vivid */
+.marquee{background:#100819!important;border-top:1px solid #ffffff12!important;border-bottom:1px solid #ffffff12!important;box-shadow:none!important;padding:20px 0!important;}
+.marquee-track{color:#d5c0e7!important;text-shadow:none!important;font-size:12px!important;}
+.marquee-track b{color:#b45bff!important;text-shadow:none!important;font-size:18px!important;}
+.studio-reel{background:linear-gradient(180deg,#0d0813,#100a17 48%,#0a0710)!important;}
+.reel-scene>img{filter:brightness(1) saturate(1.08) contrast(1.03)!important;}
+@media(max-width:900px){.hero-orbit-scenes{inset:0}.hero-scene img{object-position:center}.hero:before{background:linear-gradient(90deg,rgba(8,4,13,.72),rgba(8,4,13,.48)),linear-gradient(0deg,rgba(8,4,13,.46),rgba(8,4,13,.26));}}
+@media(max-width:600px){.hero-scene img{object-position:58% center;}.hero:before{background:linear-gradient(90deg,rgba(8,4,13,.76),rgba(8,4,13,.52)),linear-gradient(0deg,rgba(8,4,13,.5),rgba(8,4,13,.3));}}
+@media(prefers-reduced-motion:reduce){.hero-scene{animation:none!important;opacity:0}.hero-scene-1{opacity:1}}
