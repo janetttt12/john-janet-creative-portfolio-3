@@ -5,6 +5,7 @@
  $('#year').textContent=new Date().getFullYear();
  $('#menu-toggle')?.addEventListener('click',()=>$('#nav').classList.toggle('open'));
  $$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+ const reelTrack=$('#reel-track');if(reelTrack&&!reelTrack.dataset.looped){[...reelTrack.children].forEach(node=>{const clone=node.cloneNode(true);clone.setAttribute('aria-hidden','true');reelTrack.appendChild(clone)});reelTrack.dataset.looped='true'}
  const cursor=$('.cursor-glow');window.addEventListener('pointermove',e=>{if(cursor){cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'}});
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
  $$('.reveal').forEach(el=>observer.observe(el));
@@ -13,10 +14,13 @@
  grid.innerHTML=shown.map((p,i)=>`<article class="project-card project-card-clickable" data-project-index="${i}" tabindex="0" role="button" aria-label="View project: ${esc(p.title)}">${p.cover_url?`<img src="${esc(p.cover_url)}" alt="${esc(p.title)}" loading="lazy">`:''}<div class="project-info"><small>${esc(p.niche||'CREATIVE PROJECT').toUpperCase()}</small><h3>${esc(p.title)}</h3><p>${esc(p.description||'')}</p><span class="text-link">Explore case study ↗</span></div></article>`).join('')}
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function galleryItems(value){if(Array.isArray(value))return value.filter(Boolean);if(!value)return [];try{const a=JSON.parse(value);return Array.isArray(a)?a.filter(Boolean):[]}catch{return String(value).split(/\\r?\\n|,/).map(x=>x.trim()).filter(Boolean)}}
+ function isVideo(url){return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(url||''))}
  function openProject(p){
   const modal=$('#project-modal'),content=$('#project-modal-content');if(!modal||!content)return;
   const gallery=galleryItems(p.gallery_urls),tools=Array.isArray(p.tools)?p.tools.join(' · '):(p.tools||'');
-  content.innerHTML=`<div class="project-modal-top"><span>JOHN JANET / SELECTED WORK</span><button class="project-modal-close" type="button" aria-label="Close">×</button></div><div class="project-modal-body"><p class="eyebrow">${esc(p.niche||'CREATIVE PROJECT')}</p><h2>${esc(p.title||'Project')}</h2>${p.cover_url?`<img class="project-modal-cover" src="${esc(p.cover_url)}" alt="${esc(p.title||'Project cover')}">`:''}<div class="project-modal-copy"><h3>THE PROJECT</h3><p>${esc(p.description||'Project details coming soon.')}</p>${tools?`<h3>TOOLS & PROCESS</h3><p>${esc(tools)}</p>`:''}${p.video_url?`<a class="btn btn-primary" href="${esc(p.video_url)}" target="_blank" rel="noopener">Watch project video ↗</a>`:''}</div>${gallery.length?`<div class="project-modal-gallery">${gallery.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.title||'Project')} image ${i+1}" loading="lazy">`).join('')}</div>`:''}</div>`;
+  const media=[...(p.video_url?[p.video_url]:[]),...gallery];
+  const photos=media.filter(u=>!isVideo(u)),videos=media.filter(isVideo);
+  content.innerHTML=`<div class="project-modal-top"><span>JOHN JANET / SELECTED WORK</span><button class="project-modal-close" type="button" aria-label="Close">×</button></div><div class="project-modal-body"><p class="eyebrow">${esc(p.niche||'CREATIVE PROJECT')}</p><h2>${esc(p.title||'Project')}</h2>${p.cover_url?`<img class="project-modal-cover" src="${esc(p.cover_url)}" alt="${esc(p.title||'Project cover')}">`:''}<div class="project-modal-copy"><h3>THE PROJECT</h3><p>${esc(p.description||'Project details coming soon.')}</p>${tools?`<h3>TOOLS & PROCESS</h3><p>${esc(tools)}</p>`:''}</div>${videos.length?`<h3 class="media-heading">VIDEO WORK</h3><div class="project-modal-video-grid">${videos.map((u,i)=>`<video src="${esc(u)}" controls playsinline preload="metadata" aria-label="${esc(p.title||'Project')} video ${i+1}"></video>`).join('')}</div>`:''}${photos.length?`<h3 class="media-heading">PROJECT GALLERY</h3><div class="project-modal-gallery">${photos.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.title||'Project')} image ${i+1}" loading="lazy">`).join('')}</div>`:''}</div>`;
   modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
   const close=()=>{modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')};
   content.querySelector('.project-modal-close').addEventListener('click',close);
