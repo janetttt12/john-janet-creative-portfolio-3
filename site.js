@@ -63,3 +63,26 @@ if (miniWelcome) {
  miniWelcome.querySelector('button')?.addEventListener('click', () => miniWelcome.remove());
 }
 
+
+
+/* Mini Janet free portfolio FAQ assistant — no external API required */
+(()=>{
+ const form=document.querySelector('#mini-chat-form'),input=document.querySelector('#mini-chat-input'),thread=document.querySelector('#mini-chat-thread');
+ if(!form||!input||!thread)return;
+ const answers=[
+  {keys:['service','offer','do','help','work you do'],reply:'John offers Klaviyo email marketing, Shopify support, email flows and campaigns, website design, graphic design, AI-powered video content, social media creatives and workflow automation. Which service are you interested in?'},
+  {keys:['portfolio','project','example','work sample','case study'],reply:'You can explore John’s selected work in the portfolio section. Use the project filters to browse website design, graphics, email marketing, AI video, social content and automation projects.'},
+  {keys:['klaviyo','email','abandoned cart','welcome flow','automation flow'],reply:'John works with Klaviyo email marketing, including welcome series, abandoned-cart flows, post-purchase journeys, segmentation and campaigns. Visit the email projects section to explore related work.'},
+  {keys:['shopify','store','ecommerce','e-commerce'],reply:'John can support Shopify-focused work alongside Klaviyo, including email marketing experiences that help an online store communicate with its customers.'},
+  {keys:['price','cost','charge','rate','budget','how much'],reply:'Project pricing depends on the scope and requirements. I don’t want to guess a price for John. Please use the contact section to discuss your project directly.'},
+  {keys:['contact','hire','work together','book','email john','reach'],reply:'Lovely! You can reach John through the contact section of this website. Share a little about your project and the service you need.'},
+  {keys:['about','who is john','background','experience'],reply:'John Janet is a creative digital designer working across brand experiences, email marketing, AI-powered content and workflow automation. Explore the About section to learn more.'},
+  {keys:['tool','software','platform','canva','figma','make.com','google flow','capcut'],reply:'John’s toolkit includes Klaviyo, Shopify, Canva, Figma, Make.com, Google Flow and CapCut. The toolkit section shows the platforms used across her creative work.'},
+  {keys:['location','where','lagos','nigeria'],reply:'John Janet is based in Lagos, Nigeria and is open to working with clients remotely.'}
+ ];
+ function addMessage(text,type){const el=document.createElement('div');el.className='mini-chat-message '+type;el.textContent=text;thread.appendChild(el);thread.scrollTop=thread.scrollHeight}
+ function respond(question){const q=question.toLowerCase(),match=answers.find(item=>item.keys.some(k=>q.includes(k)));addMessage(match?match.reply:'Thanks for your question! I can help with John’s services, portfolio, tools, email marketing, pricing guidance and how to get in touch. Try asking about one of those topics, or contact John directly for something specific.','assistant')}
+ function send(text){const clean=(text||'').trim();if(!clean)return;thread.querySelector('.mini-chat-suggestions')?.remove();addMessage(clean,'visitor');input.value='';respond(clean)}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+ thread.addEventListener('click',e=>{const button=e.target.closest('[data-mini-question]');if(button)send(button.dataset.miniQuestion)});
+})();
