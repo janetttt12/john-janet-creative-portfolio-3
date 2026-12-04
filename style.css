@@ -270,3 +270,15 @@
 @media(max-width:900px){.mini-janet-welcome{width:min(470px,100%);min-height:130px}.mini-janet-welcome img{width:126px;height:126px;flex-basis:126px}}
 @media(max-width:600px){.mini-janet-welcome{width:100%;min-height:112px;gap:8px;margin:16px 0;padding:4px 26px 4px 0}.mini-janet-welcome img{width:104px;height:104px;flex-basis:104px}.mini-janet-welcome strong{font-size:14px}.mini-janet-welcome span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.mini-janet-welcome img{animation:none!important}}
+
+
+/* MINI JANET — moving character strip replaces the old specialty words */
+.mini-janet-marquee{overflow:hidden;position:relative;padding:10px 0!important;min-height:112px;display:flex;align-items:center}
+.mini-janet-marquee .marquee-track{display:flex;align-items:center;gap:26px;width:max-content;animation:miniJanetMarquee 24s linear infinite;will-change:transform}
+.mini-janet-marquee .mini-marquee-character{display:inline-flex;align-items:center;justify-content:center;width:112px;height:92px;flex:0 0 112px;margin:0 4px}
+.mini-janet-marquee .mini-marquee-character img{display:block;width:100%;height:100%;object-fit:contain;animation:miniJanetMarqueeBob 2.8s ease-in-out infinite}
+.mini-janet-marquee .mini-marquee-character:nth-child(2n) img{animation-delay:.35s}
+@keyframes miniJanetMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes miniJanetMarqueeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:600px){.mini-janet-marquee{min-height:88px;padding:7px 0!important}.mini-janet-marquee .marquee-track{gap:12px}.mini-janet-marquee .mini-marquee-character{width:82px;height:72px;flex-basis:82px}}
+@media(prefers-reduced-motion:reduce){.mini-janet-marquee .marquee-track{animation:none!important}.mini-janet-marquee .mini-marquee-character img{animation:none!important}}
