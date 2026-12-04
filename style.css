@@ -184,3 +184,18 @@
 .project-media>img{transition:transform .55s ease}
 .project-card-clickable:hover .project-media>img{transform:scale(1.035)}
 .project-modal-cover,.project-modal-gallery img{height:auto!important;max-height:none!important;object-fit:contain!important;object-position:top center!important;background:#0a0710}
+
+
+/* MINI JANET — a friendly animated studio host */
+.mini-janet-welcome{position:relative;display:flex;align-items:center;gap:12px;width:min(390px,100%);margin-top:24px;padding:10px 42px 10px 10px;border:1px solid rgba(207,158,255,.35);border-radius:12px;background:rgba(22,11,32,.86);box-shadow:0 14px 40px rgba(0,0,0,.24);opacity:0;transform:translateY(14px) scale(.98);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+.mini-janet-welcome.is-visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.mini-janet-welcome img{width:76px;height:76px;object-fit:contain;flex:0 0 auto;animation:miniJanetWave 3.6s ease-in-out infinite}
+.mini-janet-welcome strong,.mini-janet-welcome span{display:block}
+.mini-janet-welcome strong{font:700 14px Manrope;color:#f5e8ff;margin-bottom:4px}
+.mini-janet-welcome span{font-size:11px;line-height:1.5;color:#c7b4d5}
+.mini-janet-welcome button{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#cbb4dc;font-size:20px;cursor:pointer}
+.mini-marquee-character{display:inline-flex;align-items:center;justify-content:center;width:74px;height:48px;flex:0 0 auto;vertical-align:middle}
+.mini-marquee-character img{width:100%;height:100%;object-fit:contain;animation:miniJanetWave 3.2s ease-in-out infinite}
+@keyframes miniJanetWave{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:600px){.mini-janet-welcome{width:min(330px,100%);gap:7px;padding:8px 34px 8px 7px;margin-top:18px}.mini-janet-welcome img{width:62px;height:62px}.mini-janet-welcome span{font-size:10px}.mini-marquee-character{width:58px;height:40px}}
+@media(prefers-reduced-motion:reduce){.mini-janet-welcome,.mini-janet-welcome img,.mini-marquee-character img{transition:none;animation:none!important;transform:none!important}}
