@@ -55,3 +55,11 @@ if (aboutFilm && 'IntersectionObserver' in window) {
  }, { threshold: [0, 0.45, 1] });
  filmObserver.observe(aboutFilm);
 }
+
+
+// Mini Janet greeting: reveal once the hero is ready, with a dismiss control.
+const miniWelcome = document.querySelector('#mini-janet-welcome');
+if (miniWelcome) {
+ requestAnimationFrame(() => setTimeout(() => miniWelcome.classList.add('is-visible'), 450));
+ miniWelcome.querySelector('button')?.addEventListener('click', () => miniWelcome.remove());
+}
