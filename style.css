@@ -282,3 +282,9 @@
 @keyframes miniJanetMarqueeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:600px){.mini-janet-marquee{min-height:88px;padding:7px 0!important}.mini-janet-marquee .marquee-track{gap:12px}.mini-janet-marquee .mini-marquee-character{width:82px;height:72px;flex-basis:82px}}
 @media(prefers-reduced-motion:reduce){.mini-janet-marquee .marquee-track{animation:none!important}.mini-janet-marquee .mini-marquee-character img{animation:none!important}}
+
+
+/* FIX: make the Mini Janet ticker characters visible above legacy hide rules */
+.mini-janet-marquee .mini-marquee-character{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+.mini-janet-marquee .mini-marquee-character img{display:block!important;visibility:visible!important;opacity:1!important}
+.mini-janet-marquee .marquee-track{display:flex!important;visibility:visible!important}
