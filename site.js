@@ -57,9 +57,11 @@ if (aboutFilm && 'IntersectionObserver' in window) {
 }
 
 
-// Mini Janet floats independently with a dismissible thought bubble.
-const miniFloat = document.querySelector('#mini-janet-float');
-if (miniFloat) {
- requestAnimationFrame(() => setTimeout(() => miniFloat.classList.add('is-visible'), 700));
- miniFloat.querySelector('button')?.addEventListener('click', () => miniFloat.remove());
+// Mini Janet's greeting belongs to her header position only.
+const headerMini = document.querySelector('#header-mini-worker');
+if (headerMini) {
+ requestAnimationFrame(() => setTimeout(() => headerMini.classList.add('is-visible'), 650));
+ headerMini.querySelector('button')?.addEventListener('click', () => {
+  headerMini.querySelector('.mini-thought')?.remove();
+ });
 }
