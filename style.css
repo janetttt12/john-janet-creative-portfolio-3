@@ -332,3 +332,11 @@
     max-width:124px;padding:7px 8px;font-size:9px!important;line-height:1.4!important;
   }
 }
+
+
+/* Toolkit section — seated Mini Janet stationed beside the tools */
+.tools-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,340px);align-items:center;gap:clamp(28px,5vw,76px)}
+.tools-copy{min-width:0}
+.tools-mini-janet{display:flex;align-items:flex-end;justify-content:center;align-self:stretch;min-height:280px;position:relative}
+.tools-mini-janet img{display:block;width:min(100%,330px);height:300px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 28px rgba(0,0,0,.28))}
+@media(max-width:760px){.tools-layout{grid-template-columns:1fr;gap:8px}.tools-mini-janet{min-height:190px;justify-content:flex-end;margin-top:-6px}.tools-mini-janet img{width:210px;height:205px;margin-left:auto}}
