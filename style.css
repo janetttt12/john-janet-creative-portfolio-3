@@ -210,3 +210,15 @@
 .mini-marquee-character img{width:100%;height:100%;object-fit:contain}
 @media(max-width:900px){.mini-janet-welcome{width:min(470px,100%)}.mini-janet-welcome img{width:126px;height:126px;flex-basis:126px}.mini-marquee-character{width:92px;height:70px}}
 @media(max-width:600px){.mini-janet-welcome{width:min(100%,390px);min-height:112px;gap:9px;padding:8px 34px 8px 7px;margin-top:18px}.mini-janet-welcome img{width:104px;height:104px;flex-basis:104px}.mini-janet-welcome strong{font-size:14px}.mini-janet-welcome span{font-size:11px}.mini-marquee-character{width:76px;height:58px;margin:0 4px}}
+
+
+/* Header staff position: Mini Janet works beside the studio navigation */
+.site-header{gap:clamp(12px,2vw,28px)}
+.header-mini-worker{height:76px;min-width:150px;display:flex;align-items:center;justify-content:center;gap:7px;align-self:flex-end;overflow:hidden;position:relative}
+.header-mini-worker img{width:86px;height:82px;object-fit:contain;object-position:center bottom;align-self:flex-end;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))}
+.header-mini-worker span{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.header-mini-worker b{font:800 9px Manrope;letter-spacing:.12em;color:#ead8fa}
+.header-mini-worker small{font-size:7px;letter-spacing:.1em;color:#aa8cbd}
+@media(max-width:900px){.site-header{gap:12px}.header-mini-worker{min-width:100px;height:68px}.header-mini-worker img{width:70px;height:72px}.header-mini-worker span{display:none}}
+@media(max-width:600px){.site-header{padding:0 4vw}.header-mini-worker{min-width:58px;width:58px;height:62px;margin-left:auto}.header-mini-worker img{width:62px;height:64px}.header-cta{display:none}}
+@media(prefers-reduced-motion:reduce){.header-mini-worker img{animation:none}}
