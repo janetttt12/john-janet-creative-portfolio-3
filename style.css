@@ -222,3 +222,21 @@
 @media(max-width:900px){.site-header{gap:12px}.header-mini-worker{min-width:100px;height:68px}.header-mini-worker img{width:70px;height:72px}.header-mini-worker span{display:none}}
 @media(max-width:600px){.site-header{padding:0 4vw}.header-mini-worker{min-width:58px;width:58px;height:62px;margin-left:auto}.header-mini-worker img{width:62px;height:64px}.header-cta{display:none}}
 @media(prefers-reduced-motion:reduce){.header-mini-worker img{animation:none}}
+
+/* Mini Janet: standalone floating host with a thought bubble */
+.header-mini-worker,.mini-janet-welcome,.mini-marquee-character{display:none!important}
+.mini-janet-float{position:fixed;right:clamp(14px,3vw,42px);bottom:14px;z-index:80;width:230px;height:250px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.mini-janet-float.is-visible{opacity:1;transform:translateY(0)}
+.mini-float-character{width:218px;height:218px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:miniJanetFloat 4s ease-in-out infinite}
+.mini-thought{position:absolute;right:118px;bottom:145px;width:220px;min-height:92px;padding:17px 28px 16px 18px;border:1px solid rgba(208,170,255,.42);border-radius:25px;background:rgba(30,17,43,.96);box-shadow:0 14px 36px rgba(0,0,0,.28);color:#f8efff;display:flex;flex-direction:column;gap:5px;opacity:0;transform:translateY(9px) scale(.94);transition:opacity .45s ease .25s,transform .45s ease .25s;pointer-events:auto}
+.mini-janet-float.is-visible .mini-thought{opacity:1;transform:translateY(0) scale(1)}
+.mini-thought:after{content:"";position:absolute;right:-9px;bottom:13px;width:17px;height:17px;background:rgba(30,17,43,.96);border-right:1px solid rgba(208,170,255,.42);border-bottom:1px solid rgba(208,170,255,.42);transform:rotate(-35deg);border-radius:2px}
+.mini-thought strong{font:800 17px Manrope,sans-serif;color:#e8caff}
+.mini-thought>span:not(.thought-dot){font:500 12px 'DM Sans',sans-serif;line-height:1.45;color:#f3eaf9}
+.mini-thought button{position:absolute;right:9px;top:7px;border:0;background:transparent;color:#cdb7dc;font-size:19px;cursor:pointer;pointer-events:auto}
+.thought-dot{position:absolute;border-radius:50%;background:rgba(30,17,43,.96);border:1px solid rgba(208,170,255,.4)}
+.thought-dot-one{width:13px;height:13px;right:-24px;bottom:-19px}
+.thought-dot-two{width:8px;height:8px;right:-38px;bottom:-34px}
+@keyframes miniJanetFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:700px){.mini-janet-float{right:4px;bottom:7px;width:164px;height:190px}.mini-float-character{width:164px;height:164px}.mini-thought{right:86px;bottom:112px;width:178px;min-height:78px;padding:13px 25px 12px 13px;border-radius:20px}.mini-thought strong{font-size:15px}.mini-thought>span:not(.thought-dot){font-size:10px}.thought-dot-one{right:-19px;bottom:-16px}.thought-dot-two{right:-30px;bottom:-27px}}
+@media(prefers-reduced-motion:reduce){.mini-janet-float,.mini-float-character{transition:none;animation:none!important;transform:none!important}}
