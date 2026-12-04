@@ -57,9 +57,9 @@ if (aboutFilm && 'IntersectionObserver' in window) {
 }
 
 
-// Mini Janet greeting: reveal once the hero is ready, with a dismiss control.
-const miniWelcome = document.querySelector('#mini-janet-welcome');
-if (miniWelcome) {
- requestAnimationFrame(() => setTimeout(() => miniWelcome.classList.add('is-visible'), 450));
- miniWelcome.querySelector('button')?.addEventListener('click', () => miniWelcome.remove());
+// Mini Janet floats independently with a dismissible thought bubble.
+const miniFloat = document.querySelector('#mini-janet-float');
+if (miniFloat) {
+ requestAnimationFrame(() => setTimeout(() => miniFloat.classList.add('is-visible'), 700));
+ miniFloat.querySelector('button')?.addEventListener('click', () => miniFloat.remove());
 }
