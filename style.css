@@ -177,3 +177,10 @@
 .project-card .project-info p{font-size:10px;line-height:1.55;margin:3px 0 7px;min-height:0;-webkit-line-clamp:2}
 .project-card .project-info .text-link{font-size:10px;margin-top:auto;padding-top:7px;color:#d4a7f5}
 .project-media>video{object-fit:cover}
+
+/* Final gallery fit: fill each card frame; preserve full artwork in the opened case study */
+.project-media{aspect-ratio:4/3;min-height:0;background:#0b0710}
+.project-media>img,.project-media>video{width:100%;height:100%;object-fit:cover;object-position:center;}
+.project-media>img{transition:transform .55s ease}
+.project-card-clickable:hover .project-media>img{transform:scale(1.035)}
+.project-modal-cover,.project-modal-gallery img{height:auto!important;max-height:none!important;object-fit:contain!important;object-position:top center!important;background:#0a0710}
