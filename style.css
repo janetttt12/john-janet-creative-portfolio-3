@@ -299,3 +299,36 @@
 .mini-janet-marquee .mini-marquee-speech:before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;background:rgba(255,255,255,.96);border-left:1px solid rgba(236,207,255,.72);border-bottom:1px solid rgba(236,207,255,.72);transform:rotate(45deg)}
 @media(max-width:600px){.mini-janet-marquee{min-height:108px;padding:7px 0!important}.mini-janet-marquee .marquee-track{animation-duration:34s!important}.mini-janet-marquee .mini-marquee-unit{width:220px;height:90px;gap:5px;padding:4px 8px}.mini-janet-marquee .mini-marquee-unit img{width:82px;height:82px;flex-basis:82px}.mini-janet-marquee .mini-marquee-speech{max-width:124px;min-height:50px;padding:7px 8px;font-size:10px;border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.mini-janet-marquee .marquee-track{animation:none!important}}
+
+
+/* MINI JANET SPEECH BUBBLES — restrained John Janet purple palette, two-line copy */
+.mini-janet-marquee .mini-marquee-speech{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden!important;
+  height:48px;
+  min-height:48px;
+  max-height:48px;
+  max-width:150px;
+  padding:8px 11px;
+  box-sizing:border-box;
+  background:linear-gradient(135deg,#24152f 0%,#30203d 100%)!important;
+  border:1px solid rgba(190,151,218,.38)!important;
+  border-radius:12px;
+  color:#e6d8ef!important;
+  font:500 10px/1.45 'DM Sans',sans-serif!important;
+  text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.22)!important;
+}
+.mini-janet-marquee .mini-marquee-speech:before{
+  background:#24152f!important;
+  border-left:1px solid rgba(190,151,218,.38)!important;
+  border-bottom:1px solid rgba(190,151,218,.38)!important;
+}
+@media(max-width:600px){
+  .mini-janet-marquee .mini-marquee-speech{
+    height:44px;min-height:44px;max-height:44px;
+    max-width:124px;padding:7px 8px;font-size:9px!important;line-height:1.4!important;
+  }
+}
