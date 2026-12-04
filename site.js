@@ -66,39 +66,110 @@ if (miniWelcome) {
 
 
 
-/* Mini Janet guided portfolio assistant — intent-aware FAQ, no API required */
+
+/* Mini Janet — service-aware portfolio guide with practical, honest guidance */
 (()=>{
  const form=document.querySelector('#mini-chat-form'),input=document.querySelector('#mini-chat-input'),thread=document.querySelector('#mini-chat-thread');
  if(!form||!input||!thread)return;
- const knowledge=[
-  {id:'ai-video',keys:['ai video','ai-video','ai ugc','ugc','google flow','ai generated video','ai content','video generation'],reply:'John creates AI-powered video content, including AI UGC-style videos and visual storytelling using tools such as Google Flow. She can help develop concepts, prompts and video content for brands. Would you like to see related portfolio work?'},
-  {id:'video-editing',keys:['video editing','edit videos','video editor','capcut editing','reels editing','short form video','short-form video'],reply:'John offers video editing and short-form social content support, including editing for engaging digital and social media experiences. CapCut is part of her creative toolkit.'},
-  {id:'klaviyo',keys:['klaviyo','email marketing','email flow','email automation','abandoned cart','welcome series','post purchase','post-purchase','win back','win-back','email campaign'],reply:'John works with Klaviyo email marketing: welcome series, abandoned-cart flows, browse abandonment, post-purchase journeys, win-back flows, segmentation, email template design and campaign management.'},
-  {id:'shopify',keys:['shopify','online store','ecommerce','e-commerce','store setup','shopify store'],reply:'John supports Shopify-focused e-commerce work, including store experiences and Klaviyo integration for customer email marketing. Tell me whether you need help with your store or its email automation.'},
-  {id:'automation',keys:['workflow automation','make.com','make automation','business automation','automate','automation'],reply:'John builds workflow automations that connect tools and reduce repetitive tasks. Her toolkit includes Make.com, and she has experience with content-publishing workflows and integrations.'},
-  {id:'graphic-design',keys:['graphic design','graphics','flyer','brand design','branding','social media design','social graphics','canva design'],reply:'John creates visual design assets, including graphic and social media creatives, using tools such as Canva and Figma. What kind of design do you need?'},
-  {id:'web-design',keys:['website design','web design','website','landing page','vercel','web development'],reply:'John works on website and digital experience design, including portfolio and landing-page projects. You can explore the website projects in the portfolio gallery.'},
-  {id:'services',keys:['services','what do you offer','what does john do','what can john do','what services'],reply:'John’s services include Klaviyo email marketing and automation, Shopify support, AI-powered video and UGC-style content, video editing, graphic and social media design, website design, and workflow automation. Which one would you like to explore?'},
-  {id:'portfolio',keys:['portfolio','projects','examples','work samples','case study','show me your work'],reply:'You can explore John’s selected projects in the portfolio gallery. Browse the project categories to see email marketing, design, websites, AI video, social content and automation work.'},
-  {id:'pricing',keys:['price','pricing','cost','charge','rate','budget','how much'],reply:'Project pricing depends on the scope, deliverables and timeline. I don’t want to invent a quote. Use the contact section to tell John what you need and request a project estimate.'},
-  {id:'contact',keys:['contact','hire','work together','book a project','get in touch','reach john','email john'],reply:'You can contact John through the contact section of this website. Include the service you need, a short project brief and your preferred timeline so she can understand your request.'},
-  {id:'about',keys:['about john','who is john','who is janet','background','experience'],reply:'John Janet is a creative digital professional working across email marketing, e-commerce, visual design, AI-powered content and workflow automation. Visit the About section to learn more.'},
-  {id:'tools',keys:['tools','software','platforms','canva','figma','capcut'],reply:'John’s toolkit includes Klaviyo, Shopify, Canva, Figma, Make.com, Google Flow and CapCut. The toolkit section shows the platforms she uses across her work.'},
-  {id:'location',keys:['location','where are you','lagos','nigeria','remote'],reply:'John Janet is based in Lagos, Nigeria and is open to working remotely with clients.'},
-  {id:'greeting',keys:['hello','hi','hey','good morning','good afternoon','good evening'],reply:'Hello again! 😊 You can ask me about a specific service, such as AI video, Klaviyo email flows, Shopify, graphic design, websites or automation. What are you interested in?'}
- ];
- function addMessage(text,type){const el=document.createElement('div');el.className='mini-chat-message '+type;el.textContent=text;thread.appendChild(el);thread.scrollTop=thread.scrollHeight}
- function normalize(s){return s.toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim()}
- function findAnswer(question){
-  const q=normalize(question);
-  // Choose the most specific matching phrase, rather than the first broad keyword.
-  const matches=knowledge.flatMap(item=>item.keys.filter(key=>q.includes(normalize(key))).map(key=>({item,key})));
-  if(matches.length)return matches.sort((a,b)=>normalize(b.key).length-normalize(a.key).length)[0].item.reply;
-  if(/\b(ai|artificial intelligence|ugc|video|clip|reel)\b/.test(q))return 'John’s video-related work includes AI-powered video content, UGC-style creative and video editing. Are you looking for AI video creation or editing an existing video?';
-  if(/\b(design|visual|creative)\b/.test(q))return 'John works across graphic design, social media creatives, website design and AI-powered content. Which type of design are you looking for?';
-  return 'I’m not sure I understood that yet. I can help with AI video, video editing, Klaviyo email marketing, Shopify, graphic design, websites, automation, portfolio projects, pricing guidance or contacting John. Try asking about one of these.';
+ let lastTopic='';
+ const services={
+  'ai-video':{
+   keys:['ai video','ai-video','ai ugc','ugc','google flow','video generation','ai generated video','product video','video ad'],
+   name:'AI video creation',
+   overview:'John creates AI-powered video content, including UGC-style concepts, product-promo videos and visual storytelling. Her toolkit includes Google Flow and CapCut.',
+   guide:'A sensible workflow is: (1) decide the goal and audience, (2) choose the video format and length, (3) write a short hook-led script, (4) prepare consistent scene and character prompts, (5) generate the clips in Google Flow, and (6) edit, add captions and sound in CapCut. Start with one clear message rather than trying to fit everything into one video.',
+   ask:'Are you planning a product advert, an AI UGC-style video, or a story/reel?'
+  },
+  'email-marketing':{
+   keys:['klaviyo','email marketing','email flow','email automation','abandoned cart','welcome series','welcome flow','post purchase','post-purchase','browse abandonment','win back','win-back','email campaign','newsletter','email template'],
+   name:'Klaviyo email marketing',
+   overview:'John works on Klaviyo email marketing: welcome series, abandoned-cart flows, browse-abandonment flows, post-purchase journeys, win-back flows, segmentation, email template design and campaigns.',
+   guide:'For a Shopify store, a practical starting order is: (1) connect and check the Shopify–Klaviyo integration, (2) collect consent correctly, (3) build a welcome flow, (4) set up an abandoned-cart flow, (5) add post-purchase messages, and (6) review deliverability and performance. Keep messages useful and avoid sending too frequently.',
+   ask:'Are you starting from scratch, improving existing flows, or planning a one-off campaign?'
+  },
+  'shopify':{
+   keys:['shopify','online store','ecommerce','e-commerce','shopify store','product page','store setup'],
+   name:'Shopify support',
+   overview:'John’s e-commerce work includes Shopify-focused website experiences and Klaviyo integration for customer email marketing.',
+   guide:'Before changing a store, clarify the products, target customer, key pages and desired action. Check the mobile shopping experience, product descriptions, navigation, checkout path and email capture. For retention, connect the store with Klaviyo and plan consent-based customer journeys.',
+   ask:'Do you need help with the store design, product pages, or connecting Shopify to Klaviyo?'
+  },
+  'automation':{
+   keys:['workflow automation','make.com','make automation','business automation','automate','automation','rss','buffer','integration','connect apps'],
+   name:'Workflow automation',
+   overview:'John builds workflow automations that connect tools and reduce repetitive manual work. Her toolkit includes Make.com, and her experience includes content-publishing workflows and integrations.',
+   guide:'A good automation starts with a repeatable process. Map the trigger, the data each step needs, the action to take, and what should happen if a step fails. Test with sample data, add error handling, and monitor usage so the workflow stays reliable.',
+   ask:'Which task do you want to automate, and which apps are involved?'
+  },
+  'graphic-design':{
+   keys:['graphic design','graphics','flyer','brand design','branding','social media design','social graphics','canva design','figma design','poster','banner'],
+   name:'Graphic and social design',
+   overview:'John creates visual design assets such as brand graphics, flyers, banners and social media creatives, using tools including Canva and Figma.',
+   guide:'Start with the purpose, audience, platform and one main message. Choose the correct dimensions, establish a clear visual hierarchy, use a consistent type and colour system, and keep the call to action easy to find. Check readability on a phone before publishing.',
+   ask:'What are you designing: a flyer, social post, ad creative, banner or brand asset?'
+  },
+  'web-design':{
+   keys:['website design','web design','website','landing page','portfolio website','web development','vercel','site redesign'],
+   name:'Website and landing-page design',
+   overview:'John works on website and digital experience design, including portfolio and landing-page projects.',
+   guide:'A useful website plan begins with the visitor and the action you want them to take. Organise the page around a clear headline, relevant proof or work samples, concise service information and a visible contact action. Test navigation, forms, loading and mobile layouts before launch.',
+   ask:'Are you creating a new website, improving an existing one, or building a landing page?'
+  },
+  'video-editing':{
+   keys:['video editing','edit videos','video editor','capcut editing','reels editing','short form video','short-form video','subtitles','captions'],
+   name:'Video editing',
+   overview:'John offers video-editing and short-form social content support. CapCut is part of her creative toolkit.',
+   guide:'For a short social video, open with the strongest moment, remove pauses, keep the pacing purposeful, add readable captions, balance audio and finish with one clear call to action. Preview it on a phone before exporting.',
+   ask:'Are you editing a Reel, TikTok, advert, tutorial or longer video?'
+  },
+  'social-content':{
+   keys:['social media content','social media','content calendar','instagram content','tiktok content','reels','social post'],
+   name:'Social media content',
+   overview:'John creates social media creatives and short-form content for digital platforms.',
+   guide:'Choose one audience and one goal per post. Build a simple content mix of helpful tips, proof of work, product or service highlights and clear invitations to take action. Adapt the hook and format to the platform instead of reposting every asset unchanged.',
+   ask:'Which platform are you creating for, and what do you want the content to achieve?'
+  }
+ };
+ const general={
+  services:'John’s services include Klaviyo email marketing and automation, Shopify support, AI-powered video and UGC-style content, video editing, graphic and social media design, website design, and workflow automation. I can explain what each service involves and help you think through the right starting point.',
+  portfolio:'You can explore John’s selected work in the portfolio gallery. Look for the project category closest to your need; project pages show examples and, where provided, the tools and process.',
+  pricing:'Pricing depends on the scope, deliverables, complexity and timeline. I can help you prepare a clear project brief, but I cannot confirm a price or make a quote on John’s behalf. Use the contact section to request an estimate.',
+  contact:'To contact John, use the contact section on this website. Include your business or project, what you need done, any relevant links or examples, and your preferred timeline.',
+  about:'John Janet is a creative digital professional working across email marketing, e-commerce, visual design, AI-powered content and workflow automation. The About section has more information about her background.',
+  tools:'John’s toolkit includes Klaviyo, Shopify, Canva, Figma, Make.com, Google Flow and CapCut. The toolkit section shows the platforms used across her work.',
+  greeting:'Hello! 😊 I can help you understand John’s services and think through your project. Ask me about AI video, Klaviyo email marketing, Shopify, graphic design, websites, video editing, social content or workflow automation.',
+  scope:'I’m Mini Janet, John’s portfolio assistant, so I can help with her listed services, portfolio, tools and project enquiries. I’m not able to advise on unrelated topics, but if you tell me what you’re trying to achieve with a creative, website, email-marketing or automation project, I’ll guide you to the relevant service.'
+ };
+ function addMessage(message,type){const el=document.createElement('div');el.className='mini-chat-message '+type;el.textContent=message;thread.appendChild(el);thread.scrollTop=thread.scrollHeight}
+ function norm(s){return s.toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim()}
+ function findService(q){
+  const hits=Object.entries(services).flatMap(([id,s])=>s.keys.filter(k=>q.includes(norm(k))).map(k=>({id,key:k})));
+  return hits.sort((a,b)=>norm(b.key).length-norm(a.key).length)[0]?.id||'';
  }
- function send(text){const clean=(text||'').trim();if(!clean)return;thread.querySelector('.mini-chat-suggestions')?.remove();addMessage(clean,'visitor');input.value='';addMessage(findAnswer(clean),'assistant')}
+ function answer(question){
+  const q=norm(question);
+  if(/^(hi|hello|hey|good morning|good afternoon|good evening)$/.test(q)){lastTopic='';return general.greeting}
+  const id=findService(q);
+  if(id){
+   lastTopic=id;const s=services[id];
+   if(/how (do|can|should) i|where do i start|steps|process|guide|advice|tips|recommend|best way|what should/.test(q))return s.name+': '+s.guide+' '+s.ask;
+   if(/price|pricing|cost|charge|rate|budget|how much/.test(q))return general.pricing;
+   if(/portfolio|example|sample|show me/.test(q))return 'You can look for '+s.name.toLowerCase()+' examples in John’s portfolio gallery. '+s.overview+' Would you like guidance on planning a project in this area?';
+   return s.overview+' '+s.guide+' '+s.ask;
+  }
+  if(/service|what do you offer|what does john do|what can john do/.test(q)){lastTopic='';return general.services}
+  if(/portfolio|project|work sample|case study|example/.test(q)){return general.portfolio}
+  if(/price|pricing|cost|charge|rate|budget|how much/.test(q))return general.pricing;
+  if(/contact|hire|work together|get in touch|reach john/.test(q))return general.contact;
+  if(/about john|who is john|who is janet|background|experience/.test(q))return general.about;
+  if(/tool|software|platform|canva|figma|capcut/.test(q))return general.tools;
+  if(lastTopic&&/^(more|tell me more|explain|how|why|what next|continue)$/.test(q)){
+   const s=services[lastTopic];return s.name+': '+s.guide+' '+s.ask;
+  }
+  if(/^(thanks|thank you|okay|ok)$/.test(q))return 'You’re welcome! If you tell me a little about your project, I can help you identify a useful next step or point you to the right section of John’s portfolio.';
+  return general.scope;
+ }
+ function send(value){const clean=(value||'').trim();if(!clean)return;thread.querySelector('.mini-chat-suggestions')?.remove();addMessage(clean,'visitor');input.value='';addMessage(answer(clean),'assistant')}
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
- thread.addEventListener('click',e=>{const button=e.target.closest('[data-mini-question]');if(button)send(button.dataset.miniQuestion)});
+ thread.addEventListener('click',e=>{const b=e.target.closest('[data-mini-question]');if(b)send(b.dataset.miniQuestion)});
 })();
