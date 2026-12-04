@@ -57,11 +57,9 @@ if (aboutFilm && 'IntersectionObserver' in window) {
 }
 
 
-// Mini Janet's greeting belongs to her header position only.
-const headerMini = document.querySelector('#header-mini-worker');
-if (headerMini) {
- requestAnimationFrame(() => setTimeout(() => headerMini.classList.add('is-visible'), 650));
- headerMini.querySelector('button')?.addEventListener('click', () => {
-  headerMini.querySelector('.mini-thought')?.remove();
- });
+// Mini Janet stays stationed in her original hero position.
+const miniWelcome = document.querySelector('#mini-janet-welcome');
+if (miniWelcome) {
+ miniWelcome.querySelector('button')?.addEventListener('click', () => miniWelcome.remove());
 }
+
