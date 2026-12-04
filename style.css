@@ -240,3 +240,20 @@
 @keyframes miniJanetFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:700px){.mini-janet-float{right:4px;bottom:7px;width:164px;height:190px}.mini-float-character{width:164px;height:164px}.mini-thought{right:86px;bottom:112px;width:178px;min-height:78px;padding:13px 25px 12px 13px;border-radius:20px}.mini-thought strong{font-size:15px}.mini-thought>span:not(.thought-dot){font-size:10px}.thought-dot-one{right:-19px;bottom:-16px}.thought-dot-two{right:-30px;bottom:-27px}}
 @media(prefers-reduced-motion:reduce){.mini-janet-float,.mini-float-character{transition:none;animation:none!important;transform:none!important}}
+
+/* Header-only Mini Janet: visible studio host with a floating thought bubble */
+.mini-janet-float{display:none!important}
+.header-mini-worker{display:flex!important;position:relative;flex:0 0 126px;width:126px;height:96px;min-width:126px;align-items:flex-end;justify-content:center;overflow:visible;align-self:center;margin:0 2px 0 0}
+.header-mini-worker>img{width:118px;height:112px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 12px rgba(0,0,0,.32));animation:miniJanetFloat 4s ease-in-out infinite}
+.header-mini-worker .mini-thought{position:absolute;right:78px;bottom:79px;width:206px;min-height:82px;padding:14px 27px 13px 16px;border:1px solid rgba(208,170,255,.45);border-radius:22px;background:rgba(30,17,43,.97);box-shadow:0 10px 26px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(7px) scale(.96);transition:opacity .5s ease .25s,transform .5s ease .25s;pointer-events:auto;z-index:5}
+.header-mini-worker.is-visible .mini-thought{opacity:1;transform:translateY(0) scale(1)}
+.header-mini-worker .mini-thought:after{content:"";position:absolute;right:-8px;bottom:10px;width:15px;height:15px;background:rgba(30,17,43,.97);border-right:1px solid rgba(208,170,255,.45);border-bottom:1px solid rgba(208,170,255,.45);transform:rotate(-35deg)}
+.header-mini-worker .mini-thought strong{font:800 16px Manrope,sans-serif;color:#e8caff}
+.header-mini-worker .mini-thought>span:not(.thought-dot){font:500 11px 'DM Sans',sans-serif;line-height:1.4;color:#f3eaf9}
+.header-mini-worker .mini-thought button{position:absolute;right:7px;top:5px;border:0;background:transparent;color:#cdb7dc;font-size:18px;cursor:pointer}
+.header-mini-worker .thought-dot{position:absolute;border-radius:50%;background:rgba(30,17,43,.97);border:1px solid rgba(208,170,255,.4)}
+.header-mini-worker .thought-dot-one{width:12px;height:12px;right:-20px;bottom:-17px}
+.header-mini-worker .thought-dot-two{width:7px;height:7px;right:-31px;bottom:-29px}
+@media(max-width:900px){.header-mini-worker{flex-basis:86px;width:86px;min-width:86px;height:78px}.header-mini-worker>img{width:88px;height:90px}.header-mini-worker .mini-thought{right:58px;bottom:67px;width:180px;min-height:72px;padding:12px 23px 11px 13px}.header-mini-worker .mini-thought strong{font-size:14px}.header-mini-worker .mini-thought>span:not(.thought-dot){font-size:10px}}
+@media(max-width:600px){.header-mini-worker{flex-basis:62px;width:62px;min-width:62px;height:62px;margin-left:auto}.header-mini-worker>img{width:72px;height:74px}.header-mini-worker .mini-thought{right:48px;bottom:57px;width:166px;min-height:68px;padding:11px 22px 10px 12px}.header-mini-worker .mini-thought strong{font-size:13px}.header-mini-worker .mini-thought>span:not(.thought-dot){font-size:9px}}
+@media(prefers-reduced-motion:reduce){.header-mini-worker>img{animation:none!important}}
