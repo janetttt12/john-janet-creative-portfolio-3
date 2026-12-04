@@ -38,3 +38,20 @@
  async function load(){if(!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||cfg.SUPABASE_ANON_KEY.includes('PASTE_'))return;try{const client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);const {data,error}=await client.from('portfolio_projects').select('*').eq('published',true).order('created_at',{ascending:false});if(!error){projects=data||[];render()}}catch(e){console.warn('Portfolio projects could not load',e)}}
  load();
 })();
+
+
+// Play the About film automatically when it enters the visitor's view.
+// Muted autoplay is permitted by modern browsers; controls remain available for sound.
+const aboutFilm = document.querySelector('.about-film-frame video');
+if (aboutFilm && 'IntersectionObserver' in window) {
+ const filmObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+   if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+    aboutFilm.play().catch(() => {});
+   } else {
+    aboutFilm.pause();
+   }
+  });
+ }, { threshold: [0, 0.45, 1] });
+ filmObserver.observe(aboutFilm);
+}
