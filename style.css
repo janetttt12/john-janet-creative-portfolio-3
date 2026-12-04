@@ -154,3 +154,17 @@
 
 /* ABOUT FILM — responsive cinematic video */
 .about-film{position:relative;z-index:1;margin-top:64px;max-width:1120px}.about-film-frame{position:relative;overflow:hidden;border:1px solid rgba(201,165,240,.32);border-radius:10px;background:#050308;box-shadow:0 24px 80px rgba(0,0,0,.38),0 0 55px rgba(141,85,201,.12)}.about-film-frame video{display:block;width:100%;height:auto;max-height:680px;aspect-ratio:16/9;object-fit:contain;background:#050308}.about-film-caption{display:flex;justify-content:space-between;gap:16px;margin:14px 2px 0;color:#987eaa;font-size:9px;font-weight:700;letter-spacing:.16em}.about-film-caption span:last-child{color:#d0a4f5}@media(max-width:600px){.about-film{margin-top:42px}.about-film-frame{border-radius:7px}.about-film-frame video{aspect-ratio:9/16;max-height:70vh;object-fit:contain}.about-film-caption{font-size:7px;letter-spacing:.1em;flex-wrap:wrap}}
+
+
+/* Project gallery polish: consistent media windows, full artwork visibility and video previews */
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
+.project-card{min-width:0;display:flex;flex-direction:column;border-radius:10px;background:linear-gradient(150deg,#21132d,#130c1b)}
+.project-media{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#39214d,#0b0710 78%)}
+.project-media>img,.project-media>video{width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:#0b0710}
+.project-media-tag{position:absolute;right:12px;top:12px;padding:6px 9px;border:1px solid #c88cff88;border-radius:30px;background:#100817d9;color:#e6c8ff;font-size:8px;letter-spacing:.16em}
+.project-media-placeholder{color:#a98cbd;font-size:9px;letter-spacing:.2em}
+.project-card .project-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px}
+.project-card .project-info p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.8em}
+.project-card .project-info .text-link{margin-top:auto;padding-top:12px}
+@media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.project-grid{grid-template-columns:1fr;gap:16px}.project-media{aspect-ratio:4/3}.project-card .project-info{padding:17px}}
