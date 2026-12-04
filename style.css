@@ -257,3 +257,16 @@
 @media(max-width:900px){.header-mini-worker{flex-basis:86px;width:86px;min-width:86px;height:78px}.header-mini-worker>img{width:88px;height:90px}.header-mini-worker .mini-thought{right:58px;bottom:67px;width:180px;min-height:72px;padding:12px 23px 11px 13px}.header-mini-worker .mini-thought strong{font-size:14px}.header-mini-worker .mini-thought>span:not(.thought-dot){font-size:10px}}
 @media(max-width:600px){.header-mini-worker{flex-basis:62px;width:62px;min-width:62px;height:62px;margin-left:auto}.header-mini-worker>img{width:72px;height:74px}.header-mini-worker .mini-thought{right:48px;bottom:57px;width:166px;min-height:68px;padding:11px 22px 10px 12px}.header-mini-worker .mini-thought strong{font-size:13px}.header-mini-worker .mini-thought>span:not(.thought-dot){font-size:9px}}
 @media(prefers-reduced-motion:reduce){.header-mini-worker>img{animation:none!important}}
+
+
+/* MINI JANET — restored to her original fixed hero spot */
+.header-mini-worker,.mini-janet-float,.mini-marquee-character{display:none!important}
+.mini-janet-welcome{display:flex!important;position:relative;width:min(520px,100%);min-height:150px;align-items:center;gap:18px;padding:8px 42px 8px 8px;margin:22px 0 20px;border:0;background:transparent;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+.mini-janet-welcome img{width:148px;height:148px;flex:0 0 148px;object-fit:contain;animation:none!important;transform:none!important}
+.mini-janet-welcome strong,.mini-janet-welcome span{display:block}
+.mini-janet-welcome strong{font:800 17px Manrope,sans-serif;color:#e8caff;margin-bottom:4px}
+.mini-janet-welcome span{font:500 13px 'DM Sans',sans-serif;line-height:1.45;color:#f3eaf9}
+.mini-janet-welcome button{position:absolute;left:0;top:0;width:24px;height:24px;border:0;background:rgba(30,17,43,.85);border-radius:50%;color:#cdb7dc;font-size:17px;cursor:pointer}
+@media(max-width:900px){.mini-janet-welcome{width:min(470px,100%);min-height:130px}.mini-janet-welcome img{width:126px;height:126px;flex-basis:126px}}
+@media(max-width:600px){.mini-janet-welcome{width:100%;min-height:112px;gap:8px;margin:16px 0;padding:4px 26px 4px 0}.mini-janet-welcome img{width:104px;height:104px;flex-basis:104px}.mini-janet-welcome strong{font-size:14px}.mini-janet-welcome span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.mini-janet-welcome img{animation:none!important}}
