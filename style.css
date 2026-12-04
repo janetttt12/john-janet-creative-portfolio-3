@@ -199,3 +199,14 @@
 @keyframes miniJanetWave{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @media(max-width:600px){.mini-janet-welcome{width:min(330px,100%);gap:7px;padding:8px 34px 8px 7px;margin-top:18px}.mini-janet-welcome img{width:62px;height:62px}.mini-janet-welcome span{font-size:10px}.mini-marquee-character{width:58px;height:40px}}
 @media(prefers-reduced-motion:reduce){.mini-janet-welcome,.mini-janet-welcome img,.mini-marquee-character img{transition:none;animation:none!important;transform:none!important}}
+
+
+/* MINI JANET SIZE PASS — make her read as a visible studio character, not an icon */
+.mini-janet-welcome{width:min(520px,100%);min-height:150px;gap:18px;padding:14px 48px 14px 14px;margin-top:28px;border-radius:16px;background:rgba(22,11,32,.94);border-color:rgba(207,158,255,.48)}
+.mini-janet-welcome img{width:148px;height:148px;object-fit:contain;flex:0 0 148px}
+.mini-janet-welcome strong{font-size:17px}
+.mini-janet-welcome span{font-size:13px}
+.mini-marquee-character{width:112px;height:82px;margin:0 8px}
+.mini-marquee-character img{width:100%;height:100%;object-fit:contain}
+@media(max-width:900px){.mini-janet-welcome{width:min(470px,100%)}.mini-janet-welcome img{width:126px;height:126px;flex-basis:126px}.mini-marquee-character{width:92px;height:70px}}
+@media(max-width:600px){.mini-janet-welcome{width:min(100%,390px);min-height:112px;gap:9px;padding:8px 34px 8px 7px;margin-top:18px}.mini-janet-welcome img{width:104px;height:104px;flex-basis:104px}.mini-janet-welcome strong{font-size:14px}.mini-janet-welcome span{font-size:11px}.mini-marquee-character{width:76px;height:58px;margin:0 4px}}
