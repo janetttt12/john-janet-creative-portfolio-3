@@ -356,3 +356,40 @@
 .mini-office-note{text-align:center;margin:9px 10px 12px;color:#85748f;font:400 9px 'DM Sans',sans-serif;letter-spacing:.04em}
 @media(max-width:620px){.mini-office-body{grid-template-columns:100px minmax(0,1fr);gap:8px;padding:12px 10px 9px;min-height:235px}.mini-office-character img{height:145px}.mini-chat-thread{min-height:185px;max-height:200px}.mini-chat-message{font-size:10px;padding:9px}.mini-office-top{padding:13px}.mini-chat-form{margin:0 10px}.mini-office-brand strong{font-size:9px}}
 @media(max-width:390px){.mini-office-body{grid-template-columns:82px minmax(0,1fr)}.mini-office-character img{height:125px}.mini-chat-suggestions button{font-size:8px;padding:6px 7px}}
+
+
+/* Mini Janet office accessibility: larger, easier-to-read chat */
+.mini-office-chat{max-width:680px}
+.mini-office-top{padding:19px 22px}
+.mini-office-brand strong{font-size:12px;letter-spacing:.13em}
+.mini-office-brand small{font-size:12px}
+.mini-office-body{grid-template-columns:minmax(155px,.82fr) minmax(0,1.18fr);gap:18px;min-height:320px;padding:20px 21px 14px}
+.mini-office-character img{max-width:235px;height:235px}
+.mini-office-character>span{font-size:12px}
+.mini-chat-thread{min-height:245px;max-height:290px;gap:12px}
+.mini-chat-message{font-size:14px;line-height:1.65;padding:13px 15px}
+.mini-chat-suggestions button{font-size:12px;padding:9px 12px}
+.mini-chat-form{padding:10px;margin:0 21px}
+.mini-chat-form input{font-size:14px;min-height:38px}
+.mini-chat-form input::placeholder{font-size:13px}
+.mini-chat-form button{width:42px;height:40px;font-size:21px}
+.mini-office-note{font-size:11px;margin:11px 12px 14px}
+@media(max-width:620px){
+ .mini-office-body{grid-template-columns:112px minmax(0,1fr);gap:10px;min-height:255px;padding:14px 12px 10px}
+ .mini-office-character img{height:160px}
+ .mini-office-character>span{font-size:10px}
+ .mini-chat-thread{min-height:205px;max-height:230px;gap:9px}
+ .mini-chat-message{font-size:12px;line-height:1.55;padding:10px 11px}
+ .mini-chat-suggestions button{font-size:10px;padding:7px 9px}
+ .mini-office-top{padding:14px}
+ .mini-office-brand strong{font-size:10px}
+ .mini-office-brand small{font-size:10px}
+ .mini-chat-form{margin:0 12px;padding:8px}
+ .mini-chat-form input{font-size:13px}
+ .mini-office-note{font-size:10px}
+}
+@media(max-width:390px){
+ .mini-office-body{grid-template-columns:94px minmax(0,1fr)}
+ .mini-office-character img{height:140px}
+ .mini-chat-message{font-size:11px}
+}
